@@ -1,0 +1,167 @@
+<div class="section section--{{ section.settings.section_width }} matrizx-services spacing-style color-{{ section.settings.color_scheme }}">
+  <div class="matrizx-services__header">
+    <p class="matrizx-services__eyebrow">Servicios avanzados de manufactura digital</p>
+    <h2 class="matrizx-services__title">{{ section.settings.heading }}</h2>
+    <p class="matrizx-services__description">{{ section.settings.subheading }}</p>
+  </div>
+
+  <div class="matrizx-services__grid">
+    <article class="matrizx-service-card">
+      <div class="matrizx-service-card__eyebrow">Textil</div>
+      <h3>Playeras y camisas personalizadas</h3>
+      <p>Impresión de alta definición y acabados técnicos para colecciones corporativas y streetwear.</p>
+    </article>
+
+    <article class="matrizx-service-card">
+      <div class="matrizx-service-card__eyebrow">Merch</div>
+      <h3>Tazas y termos</h3>
+      <p>Artículos de regalo resistentes y premium con diseño a medida para tu marca o evento.</p>
+    </article>
+
+    <article class="matrizx-service-card">
+      <div class="matrizx-service-card__eyebrow">Accesorios</div>
+      <h3>Pines y gorras</h3>
+      <p>Accesorios personalizados con acabados metálicos, bordados y estampados profesionales.</p>
+    </article>
+
+    <article class="matrizx-service-card">
+      <div class="matrizx-service-card__eyebrow">Fabricación digital</div>
+      <h3>Impresión 3D</h3>
+      <p>Piezas funcionales, prototipos rápidos y componentes de uso final con acabados técnicos.</p>
+    </article>
+
+    <article class="matrizx-service-card">
+      <div class="matrizx-service-card__eyebrow">Procesos</div>
+      <h3>Corte láser</h3>
+      <p>Precisión en materiales como acrílico, MDF y madera para piezas, señalética y prototipos.</p>
+    </article>
+
+    <article class="matrizx-service-card">
+      <div class="matrizx-service-card__eyebrow">Decoración</div>
+      <h3>Corte de vinil</h3>
+      <p>Rotulación, stickers y aplicaciones adhesivas para vehículos, vitrinas y packaging.</p>
+    </article>
+
+    <article class="matrizx-service-card">
+      <div class="matrizx-service-card__eyebrow">Impresión comercial</div>
+      <h3>Tarjetas y tabloides</h3>
+      <p>Impresión profesional en tamaños comerciales para flyers, cartas y papelería empresarial.</p>
+    </article>
+
+    <article class="matrizx-service-card">
+      <div class="matrizx-service-card__eyebrow">Finishing</div>
+      <h3>Stickers</h3>
+      <p>Stickers impresos y cortados con alta fidelidad para envases, regalos y retail.</p>
+    </article>
+  </div>
+
+  <div class="matrizx-services__group">
+    <div class="matrizx-services__group-header">
+      <p class="matrizx-services__eyebrow">Nuevas capacidades</p>
+      <h3 class="matrizx-services__group-title">Ideas para productos a fabricar</h3>
+    </div>
+
+    <div class="matrizx-services__group-grid">
+      <article class="matrizx-service-card matrizx-service-card--feature">
+        <h4>Neón Flex y señalética</h4>
+        <p>Letreros acrylic/MDF con iluminación nítida, llaveros grabados y toppers para pasteles.</p>
+      </article>
+
+      <article class="matrizx-service-card matrizx-service-card--feature">
+        <h4>Soportes y accesorios 3D</h4>
+        <p>Soportes para audífonos/celulares, macetas geométricas y carcasas a la medida.</p>
+      </article>
+
+      <article class="matrizx-service-card matrizx-service-card--feature">
+        <h4>Lámparas litofanía</h4>
+        <p>Lámparas personalizadas que generan fotos en 3D a contraluz con acabado premium.</p>
+      </article>
+
+      <article class="matrizx-service-card matrizx-service-card--feature">
+        <h4>Textil y vinil premium</h4>
+        <p>Bolsas ecológicas, sudaderas, mandiles y rotulación de libretas con acabados corporativos.</p>
+      </article>
+    </div>
+  </div>
+
+  {% if section.settings.primary_cta_text != blank or section.settings.secondary_cta_text != blank %}
+    <div class="matrizx-services__cta">
+      {% if section.settings.primary_cta_text != blank %}
+        <a class="button matrizx-services__button matrizx-services__button--primary" href="{{ section.settings.primary_cta_link }}">
+          {{ section.settings.primary_cta_text }}
+        </a>
+      {% endif %}
+      {% if section.settings.secondary_cta_text != blank %}
+        <a class="button matrizx-services__button matrizx-services__button--secondary" href="{{ section.settings.secondary_cta_link }}">
+          {{ section.settings.secondary_cta_text }}
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Matrizx - Servicios y Productos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título principal",
+      "default": "Matrizx crea productos tecnológicos y personalizados con alta precisión"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Descripción",
+      "default": "Desde personalización textil hasta fabricación 3D y corte láser, ofrecemos soluciones completas para marcas, eventos y proyectos de ingeniería."
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Anchura de sección",
+      "default": "page-width",
+      "options": [
+        {"value": "page-width","label": "Ancho de página"},
+        {"value": "full-width","label": "Ancho completo"}
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "Esquema de color"
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_text",
+      "label": "Texto CTA principal",
+      "default": "Cotiza tu proyecto"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Enlace CTA principal",
+      "default": "#"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_text",
+      "label": "Texto CTA secundario",
+      "default": "Ver catálogo"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Enlace CTA secundario",
+      "default": "#"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Matrizx - Servicios y Productos",
+      "category": "Marketing"
+    }
+  ]
+}
+{% endschema %}
